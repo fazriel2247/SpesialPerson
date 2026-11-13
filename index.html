@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman CINTA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Menghubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =====================================
+         BAGIAN 1: HERO (HALAMAN DEPAN)
+         ===================================== -->
+    <header id="top" class="hero">
+        <!-- Tombol Ganti Tema di Pojok Kanan Atas -->
+        <button id="theme-toggle" class="theme-btn" aria-label="Ganti Tema">
+            ☀️ Light Mode
+        </button>
+
+        <!-- Tombol Pemutar Musik di Pojok Kiri Atas -->
+        <button id="music-toggle" class="music-btn" aria-label="Putar Musik">
+            🎵 Putar Musik
+        </button>
+        <audio id="bg-music" loop>
+            <source src="musik.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Dua Layer Background untuk Transisi Halus -->
+        <div class="hero-bg dark-bg"></div>
+        <div class="hero-bg light-bg"></div>
+
+        <!-- Bagian Teks Tengah -->
+        <div class="hero-content">
+            <h1 class="couple-name">For' Tasya</h1>
+            <p class="subtitle">Spesial Place</p>
+            <a href="#about-gallery" class="btn-rsvp">EXPLORE GALLERY</a>
+        </div>
+
+        <!-- Bagian Info Sudut Bawah -->
+        <div class="hero-footer">
+            <span class="event-date">GARUT, INDONESIA</span>
+            <span class="event-venue">CINTAKU</span>
+        </div>
+    </header>
+
+    <!-- =====================================
+         BAGIAN 2: PROFIL & GALERI FOTO
+         ===================================== -->
+    <main id="about-gallery" class="portfolio-wrapper">
+        
+        <!-- Kartu Profil Atas -->
+        <section class="profile-banner">
+            <div class="profile-container">
+                <!-- Foto Profil Kiri -->
+                <div class="profile-photo-wrap">
+                    <span class="deco-heart left">♡</span>
+                    <img src="profil.png" alt="Foto Fazriel" class="profile-photo">
+                </div>
+
+                <!-- Teks Perkenalan Tengah -->
+                <div class="profile-info">
+                    <span class="hello-badge">♡ Hello!</span>
+                    <h2 class="intro-title">Tasya<span class="highlight-name">Zwita</span> <span class="title-heart">♡</span></h2>
+                    <p class="intro-desc">
+                        Pesan Buat Tasya.<br>
+                        Jangan pernah merasa sendirian ya, karena selama aku masih di sini, kamu selalu punya seseorang yang siap mendengarkan ceritamu, menemani hari-harimu, dan menyayangimu tanpa harus menjadi sempurna. ❤️
+                    </p>
+                    
+                    <!-- Ikon Sosial Media -->
+                    <div class="social-links">
+                        <a href="https://github.com/fazriel2247" target="_blank" aria-label="GitHub" class="social-icon">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="#" target="_blank" aria-label="Instagram" class="social-icon">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" target="_blank" aria-label="YouTube" class="social-icon">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Catatan Kecil di Kanan -->
+                <div class="profile-note">
+                    <span>Thanks for visiting! :)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Filter & Grid Galeri Foto -->
+        <section class="gallery-section">
+            <div class="gallery-container">
+                
+                <!-- Baris Filter Kategori & Kolom Pencarian -->
+                <div class="gallery-controls">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="portrait">Portrait</button>
+                        <button class="filter-btn" data-filter="selfie">Selfie</button>
+                        <button class="filter-btn" data-filter="others">Others</button>
+                    </div>
+
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="photo-search" placeholder="Search photos...">
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Foto -->
+                <div class="photo-grid" id="photo-grid">
+                    <!-- Foto 1 -->
+                    <div class="photo-card tall" data-category="portrait" data-title="portrait outdoor">
+                        <img src="foto1.png" alt="Portrait 1">
+                        <button class="like-btn" aria-label="Suka">♡</button>
+                    </div>
+
+                    <!-- Foto 2 -->
+                    <div class="photo-card tall" data-category="selfie" data-title="selfie casual">
+                        <img src="foto2.png" alt="Selfie 1">
+                        <button class="like-btn" aria-label="Suka">♡</button>
+                    </div>
+
+                    <!-- Foto 3 -->
+                    <div class="photo-card tall" data-category="portrait" data-title="portrait aesthetic">
+                        <img src="foto3.png" alt="Portrait 2">
+                        <button class="like-btn" aria-label="Suka">♡</button>
+                    </div>
+
+                    <!-- Kolom Kanan (2 Foto Bertumpuk seperti Referensi) -->
+                    <div class="photo-stack">
+                        <div class="photo-card short" data-category="selfie" data-title="selfie close up">
+                            <img src="foto4.png" alt="Selfie 2">
+                            <button class="like-btn" aria-label="Suka">♡</button>
+                        </div>
+                        <div class="photo-card short" data-category="others" data-title="others moment">
+                            <img src="foto5.png" alt="Others 1">
+                            <button class="like-btn" aria-label="Suka">♡</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tombol Kembali ke Atas di Pojok Kiri Bawah -->
+        <a href="#top" class="scroll-top-btn" aria-label="Kembali ke Atas">↑</a>
+    </main>
+
+    <!-- =====================================
+         SCRIPT PENGGERAK (TEMA, MUSIK, GALERI)
+         ===================================== -->
+    <script>
+        // 1. Penggerak Tombol Ganti Tema (Dark / Light Mode)
+        const themeBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+
+            if (body.classList.contains('light-mode')) {
+                themeBtn.innerHTML = '🌙 Dark Mode';
+            } else {
+                themeBtn.innerHTML = '☀️ Light Mode';
+            }
+        });
+
+        // 2. Penggerak Tombol Musik
+        const musicBtn = document.getElementById('music-toggle');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerHTML = '🎵 Putar Musik';
+                musicBtn.classList.remove('playing');
+            } else {
+                bgMusic.play();
+                musicBtn.innerHTML = '⏸️ Jeda Musik';
+                musicBtn.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 3. Penggerak Filter Kategori Galeri
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const photoCards = document.querySelectorAll('.photo-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                photoCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Penggerak Pencarian Foto
+        const searchInput = document.getElementById('photo-search');
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.toLowerCase();
+
+            photoCards.forEach(card => {
+                const title = card.getAttribute('data-title').toLowerCase();
+                const category = card.getAttribute('data-category').toLowerCase();
+                if (title.includes(keyword) || category.includes(keyword)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // 5. Penggerak Tombol Love / Suka pada Foto
+        const likeBtns = document.querySelectorAll('.like-btn');
+        likeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('liked');
+                btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+            });
+        });
+    </script>
+
+</body>
+</html>

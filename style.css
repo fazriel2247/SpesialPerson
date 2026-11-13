@@ -1,0 +1,594 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #0f1420;
+    color: #f4efe6;
+    overflow-x: hidden;
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* =========================================
+   BAGIAN 1: HERO (HALAMAN DEPAN)
+   ========================================= */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.dark-bg {
+    background-image: 
+        linear-gradient(rgba(10, 14, 24, 0.35), rgba(10, 14, 24, 0.55)),
+        url('dark-bg.png');
+    opacity: 1;
+    z-index: -2;
+}
+
+.light-bg {
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.45)),
+        url('light-bg.png');
+    opacity: 0;
+    z-index: -1;
+}
+
+body.light-mode .light-bg {
+    opacity: 1;
+}
+
+/* Tombol Tema & Musik Melayang */
+.theme-btn,
+.music-btn {
+    position: fixed;
+    top: 24px;
+    z-index: 100;
+    padding: 10px 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #f4efe6;
+    background: rgba(15, 20, 32, 0.65);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(244, 239, 230, 0.4);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-btn { right: 32px; }
+.music-btn { left: 32px; }
+
+.theme-btn:hover,
+.music-btn:hover {
+    background: #f4efe6;
+    color: #161b26;
+}
+
+.music-btn.playing {
+    border-color: #f4efe6;
+    box-shadow: 0 0 15px rgba(244, 239, 230, 0.35);
+}
+
+body.light-mode .theme-btn,
+body.light-mode .music-btn {
+    color: #162238;
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(22, 34, 56, 0.3);
+}
+
+body.light-mode .theme-btn:hover,
+body.light-mode .music-btn:hover {
+    background: #162238;
+    color: #ffffff;
+}
+
+/* Teks Tengah Hero */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+}
+
+.couple-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.6rem, 8vw, 6.2rem);
+    font-weight: 400;
+    color: #f4efe6;
+    line-height: 1.05;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55);
+    transition: color 0.6s ease, text-shadow 0.6s ease;
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: #f4efe6;
+    margin-top: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transition: color 0.6s ease, text-shadow 0.6s ease;
+}
+
+.btn-rsvp {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 14px 28px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: #f4efe6;
+    text-decoration: none;
+    border: 1px solid rgba(244, 239, 230, 0.8);
+    background-color: rgba(15, 20, 32, 0.35);
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+}
+
+.btn-rsvp:hover {
+    background-color: #f4efe6;
+    color: #161b26;
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 28px;
+    left: 44px;
+    right: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: #f4efe6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    z-index: 1;
+    transition: color 0.6s ease;
+}
+
+body.light-mode .couple-name,
+body.light-mode .subtitle,
+body.light-mode .hero-footer {
+    color: #162238;
+    text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+}
+
+body.light-mode .btn-rsvp {
+    color: #162238;
+    border-color: #162238;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+body.light-mode .btn-rsvp:hover {
+    background-color: #162238;
+    color: #ffffff;
+}
+
+/* =========================================
+   BAGIAN 2: PROFIL & GALERI (DARK MODE DEFAULT)
+   ========================================= */
+.portfolio-wrapper {
+    background-color: #0f1420;
+    color: #e8ecf4;
+    transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* Banner Profil Atas */
+.profile-banner {
+    background: linear-gradient(135deg, #161d2e 0%, #1d2438 100%);
+    padding: 70px 24px 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.6s ease;
+}
+
+.profile-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.profile-photo-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-photo {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 28px;
+    background-color: #242d42;
+    border: 3px solid rgba(232, 122, 159, 0.45);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.deco-heart {
+    position: absolute;
+    top: 10px;
+    left: -28px;
+    font-size: 1.3rem;
+    color: #e87a9f;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 280px;
+}
+
+.hello-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #f28fb0;
+    background: rgba(232, 122, 159, 0.15);
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.intro-title {
+    font-size: clamp(2.1rem, 4vw, 2.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+}
+
+.highlight-name {
+    color: #e87a9f;
+}
+
+.title-heart {
+    font-weight: 400;
+    color: #e87a9f;
+    font-size: 2rem;
+}
+
+.intro-desc {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: #aeb8cc;
+    max-width: 460px;
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e8ecf4;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.social-icon:hover {
+    background: #e87a9f;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.profile-note {
+    align-self: flex-end;
+    font-size: 0.92rem;
+    color: #aeb8cc;
+    transform: rotate(-6deg);
+    padding-bottom: 12px;
+}
+
+/* =========================================
+   BAGIAN GALERI FOTO
+   ========================================= */
+.gallery-section {
+    padding: 40px 24px 90px;
+}
+
+.gallery-container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.gallery-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    background: #1a2234;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+    border-color: #e87a9f;
+}
+
+.filter-btn.active {
+    background: #e87a9f;
+    color: #ffffff;
+    border-color: #e87a9f;
+}
+
+.search-box {
+    position: relative;
+    width: 240px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: #f4efe6;
+    background: #1a2234;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    outline: none;
+    transition: border-color 0.25s ease;
+}
+
+.search-box input:focus {
+    border-color: #e87a9f;
+}
+
+/* Grid 4 Kolom Seperti Referensi */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.photo-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.photo-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #1a2234;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.photo-card.tall {
+    height: 360px;
+}
+
+.photo-card.short {
+    height: 171px;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.04);
+}
+
+.like-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(15, 20, 32, 0.45);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.like-btn:hover {
+    transform: scale(1.12);
+}
+
+.like-btn.liked {
+    color: #ff5c8a;
+}
+
+/* Tombol Back to Top di Pojok Kiri Bawah */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e87a9f;
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(232, 122, 159, 0.45);
+    z-index: 90;
+    transition: transform 0.25s ease;
+}
+
+.scroll-top-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   PENYESUAIAN WARNA SAAT LIGHT MODE AKTIF
+   ========================================= */
+body.light-mode .portfolio-wrapper {
+    background-color: #ffffff;
+    color: #2d3142;
+}
+
+body.light-mode .profile-banner {
+    background: linear-gradient(135deg, #fdf2f6 0%, #f5eef8 100%);
+    border-bottom: 1px solid #f0e4ea;
+}
+
+body.light-mode .profile-photo {
+    background-color: #ffffff;
+    box-shadow: 0 12px 28px rgba(232, 122, 159, 0.18);
+}
+
+body.light-mode .intro-desc,
+body.light-mode .profile-note {
+    color: #5c6274;
+}
+
+body.light-mode .social-icon {
+    color: #2d3142;
+    background: #ffffff;
+    border-color: #e4d8df;
+}
+
+body.light-mode .social-icon:hover {
+    background: #e87a9f;
+    color: #ffffff;
+}
+
+body.light-mode .filter-btn {
+    color: #4a5060;
+    background: #f4f5f8;
+    border-color: transparent;
+}
+
+body.light-mode .filter-btn.active {
+    background: #e87a9f;
+    color: #ffffff;
+}
+
+body.light-mode .search-box input {
+    color: #2d3142;
+    background: #f8f9fb;
+    border-color: #e5e7eb;
+}
+
+body.light-mode .photo-card {
+    background-color: #f4f5f8;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================
+   RESPONSIF LAYAR TABLET & HP
+   ========================================= */
+@media (max-width: 960px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .theme-btn,
+    .music-btn {
+        top: 16px;
+        padding: 8px 14px;
+        font-size: 0.7rem;
+    }
+    .theme-btn { right: 16px; }
+    .music-btn { left: 16px; }
+
+    .hero-footer {
+        flex-direction: column;
+        gap: 6px;
+        left: 20px;
+        right: 20px;
+        text-align: center;
+    }
+
+    .profile-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .profile-note {
+        align-self: center;
+        transform: none;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}
